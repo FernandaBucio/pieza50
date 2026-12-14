@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fibi — Your day, your way</title>
+  <meta name="description" content="Fibi is a simple, friendly app that helps women track how they feel, plan their days, and take care of themselves.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23ff5c8a'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>f</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="Fibi home"><span class="logo__mark">f</span>Fibi</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#love">Stories</a>
+        <a href="#get" class="btn btn--small">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">The app for women, by women</p>
+          <h1>Your day,<br><span class="accent">your way.</span></h1>
+          <p class="lead">Fibi helps you check in with yourself, plan what matters, and feel good about the little things. Simple, private, and made to fit your life.</p>
+          <div class="hero__cta">
+            <a href="#get" class="btn">Download free</a>
+            <a href="#how" class="btn btn--ghost">See how it works</a>
+          </div>
+          <p class="note">Free on iOS and Android · No ads, ever</p>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="blob blob--pink"></div>
+          <div class="blob blob--yellow"></div>
+          <div class="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <p class="ui-small">Good morning ☀️</p>
+              <p class="ui-title">How are you feeling?</p>
+              <div class="ui-moods">
+                <span>😊</span><span class="on">😌</span><span>😴</span><span>💪</span>
+              </div>
+              <div class="ui-card ui-card--pink"><strong>Today's focus</strong><span>10-minute walk</span></div>
+              <div class="ui-card ui-card--lilac"><strong>Water</strong><span>3 of 8 glasses</span></div>
+              <div class="ui-card ui-card--mint"><strong>Evening</strong><span>Wind down at 9:30</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">What you get</p>
+          <h2>Everything you need. Nothing you don't.</h2>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon icon--pink">♡</div>
+            <h3>Daily check-ins</h3>
+            <p>Log your mood and energy in seconds, and notice what lifts you up.</p>
+          </article>
+          <article class="card">
+            <div class="icon icon--yellow">✦</div>
+            <h3>Gentle planning</h3>
+            <p>Set a few priorities for the day. No endless lists, no guilt.</p>
+          </article>
+          <article class="card">
+            <div class="icon icon--lilac">◐</div>
+            <h3>Know your rhythm</h3>
+            <p>See patterns across your week and month so you can plan around you.</p>
+          </article>
+          <article class="card">
+            <div class="icon icon--mint">✓</div>
+            <h3>Private by design</h3>
+            <p>Your data stays yours. Never sold, never shared. Delete it anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section section--tint">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">How it works</p>
+          <h2>Three small steps.</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="steps__num">1</span><h3>Download Fibi</h3><p>Create your free account in under a minute.</p></li>
+          <li><span class="steps__num">2</span><h3>Check in daily</h3><p>Tell Fibi how you feel and what you want from your day.</p></li>
+          <li><span class="steps__num">3</span><h3>Feel the difference</h3><p>Watch your patterns appear and build habits that stick.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section id="love" class="section">
+      <div class="container quote">
+        <p class="quote__text">“Fibi is the first app that doesn't make me feel behind. It just feels like a friend checking in.”</p>
+        <p class="quote__by">— Early Fibi user</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="get" class="cta">
+      <div class="container cta__inner">
+        <h2>Ready to feel more like you?</h2>
+        <p>Join the waitlist and be the first to know when Fibi launches.</p>
+        <form class="signup" action="#" onsubmit="event.preventDefault(); this.querySelector('button').textContent='You’re on the list! 🎉';">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" placeholder="Your email" required>
+          <button type="submit" class="btn btn--white">Join the waitlist</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo"><span class="logo__mark">f</span>Fibi</a>
+      <p>© 2026 Fibi. Made with care.</p>
+      <p><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
