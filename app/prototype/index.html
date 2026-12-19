@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1C1538">
+<title>Cadence — a development system for women with a deadline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CADENCE · design tokens
+   Synthesis: Cadence V2 rigor + maia warmth + Pieza50 authority
+   ============================================================ */
+:root{
+  --ink:#1C1538;        --ink-2:#2E2360;
+  --indigo:#4733A8;     --indigo-2:#6B57C9;   --indigo-3:#8B79DC;
+  --lilac:#F5F2FD;      --lilac-2:#EBE5FA;    --lilac-3:#DDD4F4;
+  --paper:#FDFCFA;      --paper-2:#F7F4EF;
+  --amber:#B8821A;      --amber-bg:#FDF4E0;   /* YOUR DATA */
+  --coral:#CE5740;      --coral-bg:#FDEEE9;   /* HYPOTHESIS / CAUTION */
+  --sage:#4F7B5C;       --sage-bg:#EDF4EE;    /* ON PACE */
+  --line:rgba(28,21,56,.10);
+  --line-2:rgba(28,21,56,.16);
+  --muted:rgba(28,21,56,.56);
+  --muted-2:rgba(28,21,56,.40);
+  --onlilac:rgba(255,255,255,.72);
+  --serif:'Fraunces',ui-serif,Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:16px; --r-lg:22px;
+  --sh:0 1px 2px rgba(28,21,56,.05),0 8px 24px -12px rgba(28,21,56,.18);
+  --sh-lg:0 24px 70px -28px rgba(28,21,56,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); color:var(--ink);
+  background:
+    radial-gradient(1100px 700px at 14% -8%, #EFE9FB 0%, rgba(239,233,251,0) 60%),
+    radial-gradient(900px 620px at 92% 108%, #FBF1E6 0%, rgba(251,241,230,0) 58%),
+    #F4F2EE;
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
+h1,h2,h3,h4{margin:0;font-weight:400}
+
+/* ---------- stage ---------- */
+.stage{display:flex;gap:40px;align-items:flex-start;justify-content:center;
+  padding:40px 28px 64px;max-width:1340px;margin:0 auto}
+.rail{width:296px;flex:0 0 296px;position:sticky;top:40px}
+.rail-brand{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
+.rail-brand b{font-family:var(--serif);font-size:25px;font-weight:500;letter-spacing:-.015em}
+.rail-brand span{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+.rail-sub{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 22px;max-width:260px}
+.rail-card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:var(--r);
+  padding:15px 16px;margin-bottom:10px;backdrop-filter:blur(8px)}
+.rail-card h5{margin:0 0 9px;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--indigo);font-weight:700}
+.rail-card ol{margin:0;padding-left:16px;font-size:12.3px;line-height:1.72;color:var(--ink)}
+.rail-card ol li{margin-bottom:7px}
+.rail-card ol li:last-child{margin-bottom:0}
+.rail-card p{margin:0;font-size:12.3px;line-height:1.7;color:var(--muted)}
+.rail-card code{font-family:var(--sans);font-weight:600;color:var(--indigo);font-size:11.6px}
+.rail-reset{font-size:11.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- phone ---------- */
+.phone-wrap{flex:0 0 auto}
+.phone{position:relative;width:404px;height:858px;border-radius:50px;background:#0E0A22;
+  padding:11px;box-shadow:var(--sh-lg),0 0 0 1px rgba(28,21,56,.18)}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;
+  background:var(--paper);display:flex;flex-direction:column}
+.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:26px;
+  background:#0E0A22;border-radius:0 0 16px 16px;z-index:60}
+.statusbar{flex:0 0 auto;height:42px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 24px 5px;font-size:11.5px;font-weight:600;color:var(--ink);letter-spacing:.01em;z-index:50;
+  background:var(--paper)}
+.statusbar .sb-r{display:flex;gap:5px;align-items:center;opacity:.8}
+
+/* ---------- app chrome ---------- */
+.appbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:4px 20px 10px;background:var(--paper);border-bottom:1px solid var(--line)}
+.appbar .ab-l{display:flex;align-items:baseline;gap:7px}
+.appbar b{font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:-.01em}
+.appbar .ab-date{font-size:11px;color:var(--muted);font-weight:500}
+.pill{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  padding:4px 8px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted)}
+
+.view{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.view::-webkit-scrollbar{width:0}
+.pad{padding:18px 20px 30px}
+
+.tabbar{flex:0 0 auto;display:flex;background:rgba(253,252,250,.94);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:7px 6px 18px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;
+  color:var(--muted-2);transition:color .18s}
+.tab svg{width:21px;height:21px}
+.tab span{font-size:9.5px;font-weight:600;letter-spacing:.02em}
+.tab.on{color:var(--indigo)}
+.tab.on span{color:var(--indigo)}
+
+/* ---------- type ---------- */
+.eyebrow{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--indigo);margin-bottom:9px}
+.eyebrow.amber{color:var(--amber)} .eyebrow.coral{color:var(--coral)} .eyebrow.mut{color:var(--muted-2)}
+.h-display{font-family:var(--serif);font-size:30px;line-height:1.12;font-weight:400;letter-spacing:-.022em}
+.h-sec{font-family:var(--serif);font-size:21px;line-height:1.2;font-weight:400;letter-spacing:-.015em}
+.h-card{font-family:var(--serif);font-size:19px;line-height:1.22;font-weight:500;letter-spacing:-.012em}
+.lede{font-size:13px;line-height:1.62;color:var(--muted);margin:8px 0 0}
+.body{font-size:12.8px;line-height:1.65;color:var(--ink)}
+.small{font-size:11.5px;line-height:1.6;color:var(--muted)}
+.tiny{font-size:10.5px;line-height:1.55;color:var(--muted-2)}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.card.flat{box-shadow:none}
+.card.lilac{background:var(--lilac);border-color:var(--lilac-3);box-shadow:none}
+.card.dark{background:linear-gradient(158deg,#241A52 0%,#1C1538 62%);color:#fff;border:0}
+.card.dark .small,.card.dark .tiny{color:rgba(255,255,255,.62)}
+.card.coral{background:var(--coral-bg);border-color:rgba(206,87,64,.22);box-shadow:none}
+.card.amber{background:var(--amber-bg);border-color:rgba(184,130,26,.22);box-shadow:none}
+.card.sage{background:var(--sage-bg);border-color:rgba(79,123,92,.22);box-shadow:none}
+.sect{margin-top:26px}
+.sect-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:11px}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:14px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:-.005em;transition:.16s}
+.btn-p{background:var(--ink);color:#fff}
+.btn-p:active{transform:scale(.985);background:#2A1F5C}
+.btn-i{background:var(--indigo);color:#fff}
+.btn-i:active{transform:scale(.985)}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+.btn-ghost{background:transparent;color:var(--indigo);border:1px solid var(--lilac-3)}
+.btn-sm{padding:10px 14px;font-size:12.3px;width:auto}
+.btn[disabled]{opacity:.42;pointer-events:none}
+
+/* ---------- check-in scale ---------- */
+.scale-row{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:12px;margin-bottom:9px}
+.scale-row > label{font-size:12.3px;font-weight:600}
+.scale{display:flex;gap:5px}
+.scale button{flex:1;height:34px;border-radius:9px;background:var(--lilac);color:var(--indigo);
+  font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  border:1px solid transparent;transition:.14s}
+.scale button:hover{background:var(--lilac-2)}
+.scale button.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.scale-legend{display:flex;justify-content:space-between;font-size:10px;color:var(--muted-2);
+  padding-left:74px;margin-top:2px}
+
+/* ---------- evidence dots ---------- */
+.dots{display:inline-flex;gap:2.5px;align-items:center;flex:0 0 auto}
+.dots i{width:6px;height:6px;border-radius:99px;background:var(--lilac-3);display:block}
+.dots i.f{background:var(--indigo)}
+.dots.on-dark i{background:rgba(255,255,255,.26)}
+.dots.on-dark i.f{background:#fff}
+
+/* evidence source marks */
+.srcmark{width:11px;height:11px;border-radius:99px;flex:0 0 auto;margin-top:3px}
+.srcmark.data{background:var(--amber)}
+.srcmark.research{background:#fff;border:1.6px solid var(--indigo)}
+.srcmark.hypo{background:#fff;border:1.6px dashed var(--coral)}
+
+/* ---------- list rows ---------- */
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-bottom:1px solid var(--line);transition:.14s}
+.row:last-child{border-bottom:0}
+.row:active{opacity:.6}
+.row-main{flex:1;min-width:0}
+.row-main b{display:block;font-size:13.2px;font-weight:600;letter-spacing:-.005em}
+.row-main span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.chev{width:7px;height:12px;flex:0 0 auto;opacity:.3}
+
+/* ---------- progress ---------- */
+.pbar{height:5px;border-radius:99px;background:var(--lilac-2);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--indigo);border-radius:99px;transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.seg{display:flex;gap:3px;height:7px;margin-top:7px}
+.seg i{flex:1;border-radius:2px;background:var(--lilac-2)}
+.seg i.f{background:var(--indigo)}
+
+/* ---------- sheets / overlays ---------- */
+.scrim{position:absolute;inset:0;background:rgba(14,10,34,.46);opacity:0;pointer-events:none;
+  transition:opacity .26s;z-index:70;backdrop-filter:blur(2px)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--paper);
+  border-radius:26px 26px 0 0;transform:translateY(102%);transition:transform .34s cubic-bezier(.22,1,.3,1);
+  z-index:80;display:flex;flex-direction:column;box-shadow:0 -20px 60px -20px rgba(14,10,34,.4)}
+.sheet.on{transform:translateY(0)}
+.sheet-grab{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:11px auto 0;flex:0 0 auto}
+.sheet-body{overflow-y:auto;padding:16px 20px 26px}
+.sheet-body::-webkit-scrollbar{width:0}
+
+.full{position:absolute;inset:0;z-index:90;transform:translateY(100%);transition:transform .36s cubic-bezier(.22,1,.3,1);
+  display:flex;flex-direction:column}
+.full.on{transform:translateY(0)}
+
+/* ---------- toast ---------- */
+.toast{position:absolute;left:18px;right:18px;bottom:88px;background:var(--ink);color:#fff;
+  border-radius:12px;padding:13px 15px;font-size:12.3px;font-weight:500;line-height:1.45;z-index:95;
+  opacity:0;transform:translateY(10px);transition:.26s;pointer-events:none;box-shadow:var(--sh-lg)}
+.toast.on{opacity:1;transform:translateY(0)}
+
+/* ---------- onboarding ---------- */
+.ob{position:absolute;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;
+  transition:opacity .4s,transform .4s}
+.ob.gone{opacity:0;transform:scale(1.03);pointer-events:none}
+.ob-prog{display:flex;gap:4px;padding:0 20px 14px}
+.ob-prog i{flex:1;height:3px;border-radius:99px;background:var(--lilac-2)}
+.ob-prog i.f{background:var(--indigo)}
+.ob-body{flex:1;overflow-y:auto;padding:6px 22px 20px}
+.ob-body::-webkit-scrollbar{width:0}
+.ob-foot{flex:0 0 auto;padding:12px 20px 22px;border-top:1px solid var(--line);background:var(--paper)}
+
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid var(--line-2);
+  border-radius:13px;background:#fff;margin-bottom:9px;transition:.15s}
+.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--indigo);background:var(--lilac);box-shadow:0 0 0 1px var(--indigo) inset}
+.opt-main{flex:1;min-width:0}
+.opt-main b{display:block;font-size:13.4px;font-weight:600}
+.opt-main span{display:block;font-size:11.3px;color:var(--muted);margin-top:3px;line-height:1.5}
+.radio{width:19px;height:19px;border-radius:99px;border:1.6px solid var(--line-2);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center}
+.opt.on .radio{border-color:var(--indigo);background:var(--indigo)}
+.opt.on .radio::after{content:'';width:6.5px;height:6.5px;border-radius:99px;background:#fff}
+
+.toggle{width:42px;height:25px;border-radius:99px;background:var(--lilac-3);position:relative;transition:.2s;flex:0 0 auto}
+.toggle::after{content:'';position:absolute;top:2.5px;left:2.5px;width:20px;height:20px;border-radius:99px;
+  background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--indigo)}
+.toggle.on::after{transform:translateX(17px)}
+
+/* ---------- capability chips ---------- */
+.capgrid{display:flex;flex-direction:column;gap:7px}
+.cap{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:12px;
+  background:#fff;border:1px solid var(--line)}
+.cap-main{flex:1;min-width:0}
+.cap-main b{display:block;font-size:12.6px;font-weight:600}
+.cap-main span{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px}
+.wsel{display:flex;gap:3px}
+.wsel button{width:22px;height:22px;border-radius:6px;background:var(--lilac);font-size:10.5px;
+  font-weight:700;color:var(--indigo);display:flex;align-items:center;justify-content:center}
+.wsel button.on{background:var(--indigo);color:#fff}
+
+/* ---------- timer ---------- */
+.timer-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 26px}
+.timer{font-family:var(--serif);font-size:84px;font-weight:300;letter-spacing:-.045em;
+  line-height:1;font-variant-numeric:tabular-nums}
+.precommit{margin-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.precommit div{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:12.8px;
+  display:flex;gap:10px;align-items:center;color:rgba(255,255,255,.88)}
+.ringwrap{position:relative;width:100%;height:4px;background:rgba(255,255,255,.16);border-radius:99px;margin-top:20px}
+.ringwrap i{display:block;height:100%;background:#fff;border-radius:99px;transition:width 1s linear}
+
+/* ---------- chart ---------- */
+.chart{width:100%;height:132px;display:block;overflow:visible}
+
+/* ---------- misc ---------- */
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv span{font-size:12.3px;color:var(--muted)}
+.kv b{font-size:12.6px;font-weight:600;font-variant-numeric:tabular-nums}
+.tagline{font-family:var(--serif);font-size:16.5px;line-height:1.32;font-weight:400;letter-spacing:-.01em}
+.divider{height:1px;background:var(--line);margin:22px 0}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:700;padding:4px 8px;border-radius:99px}
+.badge.sage{background:var(--sage-bg);color:var(--sage)}
+.badge.coral{background:var(--coral-bg);color:var(--coral)}
+.badge.amber{background:var(--amber-bg);color:var(--amber)}
+.badge.ghost{background:rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
+.resp{display:flex;gap:6px;margin-top:13px;flex-wrap:wrap}
+.resp button{font-size:11.2px;font-weight:600;padding:8px 11px;border-radius:99px;
+  border:1px solid var(--line-2);background:#fff;transition:.15s}
+.resp button:active{transform:scale(.97)}
+.resp button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+@media(max-width:1120px){.rail{display:none}.stage{padding:24px 16px 48px}}
+@media(max-width:470px){
+  .stage{padding:0}
+  .phone{width:100vw;height:100svh;border-radius:0;padding:0;box-shadow:none}
+  .phone-screen{border-radius:0}
+  .notch{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ============ demo rail ============ -->
+  <aside class="rail">
+    <div class="rail-brand"><b>Cadence</b><span>Prototype 03</span></div>
+    <p class="rail-sub">A development system for women with a deadline. Interactive — the logic underneath is real, not mocked.</p>
+
+    <div class="rail-card">
+      <h5>Try these, in order</h5>
+      <ol>
+        <li>Run onboarding. Note that the <code>capabilities</code> are derived and editable.</li>
+        <li>On Today, set <code>Stress&nbsp;=&nbsp;5</code>. A hard gate fires: regulation is offered before work.</li>
+        <li>Set <code>Energy&nbsp;5 · Focus&nbsp;4 · Stress&nbsp;1</code>. The match and its reason both change.</li>
+        <li>Start a session, finish early, rate it. Your rating re-weights future matching.</li>
+        <li>Goals → <code>Adjust this week's plan</code>. Three honest options, consequences stated.</li>
+        <li>Patterns → the three evidence marks, and the insight you can disagree with.</li>
+        <li>Patterns → Data → <code>Delete cycle data</code>. Watch the product degrade gracefully.</li>
+      </ol>
+    </div>
+
+    <div class="rail-card">
+      <h5>What it is proving</h5>
+      <p>That biology can be used as <em>information</em> without becoming a prescription — every claim carries its evidence tier, and her own data outranks the literature.</p>
+    </div>
+
+    <div class="rail-card">
+      <h5>Evidence marks</h5>
+      <p style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px"><i class="srcmark data"></i><span><b style="color:var(--ink)">Your data</b> — computed from her logs, past threshold</span></p>
+      <p style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px"><i class="srcmark research"></i><span><b style="color:var(--ink)">Research</b> — general finding, with its tier</span></p>
+      <p style="display:flex;gap:9px;align-items:flex-start"><i class="srcmark hypo"></i><span><b style="color:var(--ink)">Hypothesis</b> — not established, an experiment to run</span></p>
+    </div>
+
+    <button class="rail-reset" onclick="hardReset()">Reset prototype to first run</button>
+  </aside>
+
+  <!-- ============ phone ============ -->
+  <div class="phone-wrap">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="phone-screen" id="screen">
+
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="sb-r">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".6"/><rect x="4.3" y="5" width="3" height="6" rx=".6"/><rect x="8.6" y="2.6" width="3" height="8.4" rx=".6"/><rect x="12.9" y="0" width="3" height="11" rx=".6"/></svg>
+          <svg width="23" height="11" viewBox="0 0 23 11" fill="none"><rect x=".5" y=".5" width="19" height="10" rx="3" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><path d="M21 4v3a2 2 0 0 0 0-3z" fill="currentColor" opacity=".45"/></svg>
+        </span>
+      </div>
+
+      <!-- app bar -->
+      <div class="appbar" id="appbar">
+        <div class="ab-l"><b>Cadence</b><span class="ab-date" id="abDate">Thursday, 17 December</span></div>
+        <span class="pill" id="abPill">Week 3 of 11</span>
+      </div>
+
+      <!-- main scroll view -->
+      <div class="view" id="view"></div>
+
+      <!-- tab bar -->
+      <nav class="tabbar" id="tabbar"></nav>
+
+      <!-- overlays -->
+      <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+      <div class="sheet" id="sheet"><div class="sheet-grab"></div><div class="sheet-body" id="sheetBody"></div></div>
+      <div class="full" id="full"></div>
+      <div class="toast" id="toast"></div>
+
+      <!-- onboarding -->
+      <div class="ob" id="ob">
+        <div class="statusbar"><span>9:41</span><span class="sb-r" style="opacity:.5">●●●</span></div>
+        <div class="ob-prog" id="obProg"></div>
+        <div class="ob-body" id="obBody"></div>
+        <div class="ob-foot" id="obFoot"></div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+</div>
+<script>
+/* ==================================================================
+   CADENCE · prototype engine
+   Everything below implements docs/02-product-architecture.md.
+   The matcher is a deterministic scoring function; no recommendation
+   is rendered without a true reason string.
+   ================================================================== */
+
+/* ---------- 1. CAPABILITY LIBRARY (doc 02 §3.2) ---------- */
+const CAPS = {
+  C1:{n:'Sustained attention',  d:'Hold a 50-minute block without switching'},
+  C2:{n:'Durable retention',    d:'Recall material under delay, not just recognise it'},
+  C3:{n:'Task initiation',      d:'Start when you planned to, not when you feel like it'},
+  C4:{n:'Volume adherence',     d:'Hit weekly hours even in a bad week'},
+  C5:{n:'Plan recovery',        d:'Return to the plan after missing days'},
+  C6:{n:'Stress regulation',    d:'Bring arousal down before it costs you a session'},
+  C8:{n:'Cognitive restructuring', d:'Examine the thought instead of obeying it'},
+  C9:{n:'Self-compassion',      d:'Recover from a setback without losing a week to it'},
+  C10:{n:'Sleep protection',    d:'Protect the strongest predictor of your focus'},
+  C14:{n:'Energy allocation',   d:'Put heavy work where your capacity actually is'}
+};
+
+/* ---------- 2. TOOL LIBRARY (doc 02 §4.2) ---------- */
+const TOOLS = [
+{id:'deep_focus', n:'Deep focus block', cat:'Cognitive performance', min:50, tier:3, caps:['C1','C4'],
+ pre:{e:3,f:3,sMax:4,mins:50},
+ what:'One task, one window, phone out of reach, until the clock ends.',
+ why:'Switching between tasks carries a reconfiguration cost. Protecting the block removes the cost rather than asking you to absorb it.',
+ res:'The direction is well supported: interrupted work is worse on complex tasks. The specific block length is not — there is no good evidence for 50 minutes over 25. Treat the length as a personal parameter and let your ratings settle it.',
+ pre_commit:['Write the one task this block must finish','Phone out of reach, one window open','Work until the clock ends, then stop']},
+
+{id:'focus_sprint', n:'Focus sprint', cat:'Cognitive performance', min:25, tier:3, caps:['C1','C3'],
+ pre:{e:2,f:2,sMax:4,mins:25},
+ what:'A single 25-minute run at one concrete outcome. Shorter, lower activation energy.',
+ why:'A smaller commitment lowers the cost of starting, which is usually the real obstacle rather than capacity.',
+ res:'Same evidence base as blocked work. Shorter blocks are easier to initiate on low-capacity days; whether they are as productive per minute for you is something your own ratings will answer.',
+ pre_commit:['Name the one outcome','Phone out of reach','Stop at the bell even if you are mid-flow']},
+
+{id:'retrieval', n:'Retrieval practice', cat:'Learning science', min:25, tier:4, caps:['C2'],
+ pre:{e:2,f:2,sMax:4,mins:25},
+ what:'Close the notes and write down everything you can recall, then check the gaps.',
+ why:'Pulling information out of memory strengthens it more than putting it back in. Re-reading feels productive and mostly is not.',
+ res:'The testing effect is one of the most replicated findings in learning research — across materials, ages, formats and retention intervals. The benefit is smaller at very short delays and depends on retrieval being effortful but mostly successful.',
+ pre_commit:['Notes closed and out of sight','Write from memory first, for ten minutes','Only then check what you missed']},
+
+{id:'spaced', n:'Spaced review queue', cat:'Learning science', min:15, tier:4, caps:['C2','C4'],
+ pre:{e:1,f:2,sMax:5,mins:15},
+ what:'Fifteen minutes on material you last saw several days ago, not today.',
+ why:'Distributed practice produces more durable retention than the same time spent massed together.',
+ res:'The spacing effect is very well established. The optimal interval depends on how long you need to retain the material — longer retention wants longer gaps.',
+ pre_commit:['Pick material from 3+ days ago','Recall before you re-read','Mark what needs another pass']},
+
+{id:'interleave', n:'Interleaved problem set', cat:'Learning science', min:30, tier:3, caps:['C2'],
+ pre:{e:3,f:3,sMax:4,mins:30},
+ what:'Mix problem types in one set instead of doing thirty of the same kind.',
+ why:'Mixing forces you to identify which method applies, which is the thing the exam actually tests.',
+ res:'Interleaving reliably improves discrimination and transfer. It also feels harder and performs worse during practice — expect that, and do not read it as failure.',
+ pre_commit:['Mix at least three topics','Resist checking the answer until the set is done','Note which type you mis-identified']},
+
+{id:'ifthen', n:'If-then plan builder', cat:'Behavioral science', min:5, tier:4, caps:['C3','C4','C5'],
+ pre:{e:1,f:1,sMax:5,mins:5},
+ what:'Write three sentences in the form: if [situation], then I will [action].',
+ why:'Deciding in advance removes the decision from the moment, when you are least equipped to make it.',
+ res:'Implementation intentions are among the most robust applied findings in behavioural science, and they work across a wide range of domains. Effects are largest for goals you already want but keep not starting.',
+ pre_commit:['One if-then for the hardest block this week','One for the most likely interruption','One for what you do if you miss a day']},
+
+{id:'reset2', n:'Two-minute reset', cat:'Psychology', min:2, tier:2, caps:['C6'],
+ pre:{e:1,f:1,sMax:5,mins:2},
+ what:'Slow breathing with a long exhale, to bring physiological arousal down before work.',
+ why:'Extending the exhale shifts breathing pattern and heart rate, which can lower felt tension in the short term.',
+ res:'The short-term direction is reasonably supported. Effects of a single two-minute session are smaller and less studied than the longer protocols most of the research uses. Treat it as a useful tool with modest evidence, not a reset button.',
+ pre_commit:['Sit, feet on the floor','Exhale about twice as long as you inhale','Two minutes, then straight into the work']},
+
+{id:'sigh', n:'Physiological sigh set', cat:'Psychology', min:3, tier:2, caps:['C6'],
+ pre:{e:1,f:1,sMax:5,mins:3},
+ what:'Two inhales through the nose, one long exhale through the mouth. Five rounds.',
+ why:'A double inhale followed by an extended exhale is a fast route to lowering acute arousal.',
+ res:'Promising but thinly evidenced in isolation. Most supporting work studies longer or repeated practice rather than a single set.',
+ pre_commit:['Two nose inhales, one long mouth exhale','Five rounds, no counting pressure','Notice where the tension actually sits']},
+
+{id:'worry', n:'Worry postponement', cat:'Psychology', min:10, tier:3, caps:['C6','C8'],
+ pre:{e:1,f:1,sMax:5,mins:10},
+ what:'Write the worry down, assign it a 15-minute slot later today, and return to work.',
+ why:'The worry is not asking to be solved, it is asking not to be forgotten. Writing it down answers that.',
+ res:'Scheduled-worry techniques have decent support for reducing intrusive worry during the rest of the day. They work less well if the postponed slot is never honoured.',
+ pre_commit:['Write it in one sentence','Set the slot — a real time, today','Return to the task you left']},
+
+{id:'thought', n:'Thought record', cat:'Psychology · CBT', min:10, tier:3, caps:['C8','C9'],
+ pre:{e:1,f:1,sMax:5,mins:10},
+ what:'Write the thought, the evidence for it, the evidence against it, and a more accurate version.',
+ why:'Automatic thoughts feel like observations. Writing them down turns them back into claims that can be checked.',
+ res:'The technique comes from cognitive therapy, where the evidence base is strong. We apply it outside a clinical context to performance thinking, which is a reasonable but weaker extension — so we label it one tier lower than its clinical rating. This is not therapy.',
+ pre_commit:['Write the thought in her exact words','Evidence for, then evidence against','Write the version you would offer a colleague']},
+
+{id:'setback', n:'Setback reset', cat:'Psychology', min:5, tier:3, caps:['C9','C5'],
+ pre:{e:1,f:1,sMax:5,mins:5},
+ what:'Name what happened without evaluating it, then name the single smallest next action.',
+ why:'Treating yourself harshly after a lapse predicts a longer gap before returning, not a shorter one.',
+ res:'Self-compassion is consistently associated with greater, not lesser, motivation and with faster return to behaviour after a lapse. The instinct that you need to be hard on yourself is not supported.',
+ pre_commit:['Describe what happened in one neutral sentence','No explanation, no excuse, no verdict','Name the smallest possible next action']},
+
+{id:'replan', n:'Weekly re-plan', cat:'Behavioral science', min:10, tier:2, caps:['C5','C4'],
+ pre:{e:1,f:1,sMax:5,mins:10},
+ what:'Rebuild the week around what is actually left, with the deadline held fixed.',
+ why:'A plan that cannot be revised becomes a record of failure instead of a tool. Revision is the mechanism, not the concession.',
+ res:'Goal-setting research supports specific, difficult, accepted goals — the acceptance part fails when the plan has visibly stopped being achievable. Direct evidence for re-planning protocols specifically is limited.',
+ pre_commit:['Count what is actually done','Hold the deadline fixed','Choose the option you will really do']}
+];
+const T = id => TOOLS.find(t=>t.id===id);
+
+/* ---------- 3. GOAL MAP: CFA Level I (doc 02 §3.3) ---------- */
+const GOALMAP = {C2:3,C1:3,C4:3,C3:2,C6:2,C5:2,C10:2,C9:1,C14:1};
+
+/* ---------- 4. STATE ---------- */
+const DEFAULT = {
+  onboarded:false, tab:'today', obStep:0,
+  goal:{statement:'Pass CFA Level I', date:'4 March', weeks:11, week:3, hours:300, pct:27},
+  caps:{...GOALMAP},
+  checkin:{e:null,f:null,s:null}, logged:false,
+  cycleDay:9, sleep:7,
+  bio:{cycle:true, symptoms:true, sleep:true},
+  plan:{focus:{d:3,t:5,label:'Focus blocks'}, exams:{d:1,t:2,label:'Practice exams'}, recall:{d:2,t:3,label:'Recall sessions'}},
+  planAdjusted:null,
+  eff:{retrieval:{n:9,sum:38}, deep_focus:{n:11,sum:41}, reset2:{n:6,sum:21}, ifthen:{n:4,sum:17}, focus_sprint:{n:5,sum:19}},
+  insights:{}, sessionsToday:[], seed:7
+};
+let S = load();
+function load(){ try{ const r=localStorage.getItem('cadence_v3'); return r? {...structuredClone(DEFAULT), ...JSON.parse(r)} : structuredClone(DEFAULT);}catch(e){return structuredClone(DEFAULT);} }
+function save(){ try{localStorage.setItem('cadence_v3', JSON.stringify(S));}catch(e){} }
+function hardReset(){ try{localStorage.removeItem('cadence_v3');}catch(e){} S=structuredClone(DEFAULT); location.reload(); }
+
+/* ---------- 5. SEEDED HISTORY (so patterns are real, not drawn) ---------- */
+function rng(seed){ let x=seed; return ()=>{ x=(x*1664525+1013904223)%4294967296; return x/4294967296; }; }
+const HIST = (()=>{  // 3 cycles of daily focus ratings, with a genuine day 8-14 lift
+  const r=rng(20251217), out=[];
+  for(let c=0;c<3;c++) for(let d=1;d<=28;d++){
+    const lift = (d>=8&&d<=14) ? 0.85 : (d<=4 ? -0.55 : 0);
+    const base = 3.15 + lift + (r()-0.5)*1.5;
+    out.push({cycle:c, day:d, focus: Math.max(1, Math.min(5, Math.round(base*2)/2))});
+  }
+  return out;
+})();
+function cycleAvg(){
+  const a=[]; for(let d=1;d<=28;d++){ const v=HIST.filter(h=>h.day===d).map(h=>h.focus); a.push(v.reduce((x,y)=>x+y,0)/v.length); }
+  return a;
+}
+const WINDOW_AVG = (()=>{ const i=HIST.filter(h=>h.day>=8&&h.day<=14), o=HIST.filter(h=>h.day<8||h.day>14);
+  const m=a=>a.reduce((x,y)=>x+y.focus,0)/a.length; return {inw:m(i), out:m(o)}; })();
+
+const PHASES=[[1,5,'Menstrual',348],[6,13,'Follicular',152],[14,16,'Ovulatory',40],[17,28,'Luteal',272]];
+function phaseOf(d){ const p=PHASES.find(p=>d>=p[0]&&d<=p[1])||PHASES[3]; return {name:p[2], hue:p[3]}; }
+
+/* ---------- 6. THE CREATURE (doc 01 §4.2) ----------
+   One identity. Expression is a pure function of her logged state.
+   It has no voice, no needs, no level, and cannot be neglected.     */
+function catmull(p){
+  let d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1); const n=p.length;
+  for(let i=0;i<n;i++){
+    const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];
+    const c1=[b[0]+(c[0]-a[0])/6, b[1]+(c[1]-a[1])/6], c2=[c[0]-(e[0]-b[0])/6, c[1]-(e[1]-b[1])/6];
+    d+='C'+c1[0].toFixed(1)+','+c1[1].toFixed(1)+' '+c2[0].toFixed(1)+','+c2[1].toFixed(1)+' '+c[0].toFixed(1)+','+c[1].toFixed(1);
+  }
+  return d+'Z';
+}
+function blob(cx,cy,r,lobes,amp,rot){
+  const pts=[],n=lobes*2;
+  for(let i=0;i<n;i++){ const a=rot+(i/n)*Math.PI*2; const rr=r+Math.sin(i*1.9+rot*2.4)*amp;
+    pts.push([cx+Math.cos(a)*rr, cy+Math.sin(a)*rr]); }
+  return catmull(pts);
+}
+function creature(e,f,s,size,showHue){
+  e=e||3; f=f||3; s=s||3;
+  const ph = (S.bio.cycle && showHue!==false) ? phaseOf(S.cycleDay) : {name:'', hue:258};
+  const H=ph.hue, uid='c'+Math.random().toString(36).slice(2,8);
+  const R = 30 + e*6;                 // energy  → size / openness
+  const amp = 1.2 + s*2.4;            // stress  → irregularity of the edge
+  const coreR = 7 + f*2.4;            // focus   → clarity and weight of the core
+  const coreOp = .30 + f*.14;
+  const blurCore = Math.max(0, (5-f)*1.1);
+  const auraOp = .10 + e*.035;
+  const parts = Math.round(s*4);
+  let dots='';
+  const r=rng(1000+s*31+e*7+f*13);
+  for(let i=0;i<parts;i++){ const a=r()*Math.PI*2, rad=R+14+r()*26;
+    dots += '<circle cx="'+(100+Math.cos(a)*rad).toFixed(1)+'" cy="'+(100+Math.sin(a)*rad).toFixed(1)+'" r="'+(1+r()*1.7).toFixed(1)+'" fill="hsl('+H+' 45% 52%)" opacity="'+(0.18+r()*0.3).toFixed(2)+'"/>';
+  }
+  return '<svg viewBox="0 0 200 200" width="'+size+'" height="'+size+'" role="img" aria-label="Your state today">'+
+  '<defs>'+
+    '<radialGradient id="a'+uid+'"><stop offset="0%" stop-color="hsl('+H+' 62% 66%)" stop-opacity="'+auraOp+'"/><stop offset="100%" stop-color="hsl('+H+' 62% 66%)" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="g'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="hsl('+H+' 56% 70%)"/><stop offset="100%" stop-color="#4733A8"/></linearGradient>'+
+    '<linearGradient id="h'+uid+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#6B57C9"/><stop offset="100%" stop-color="hsl('+H+' 64% 74%)"/></linearGradient>'+
+    '<filter id="b'+uid+'" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="'+blurCore.toFixed(1)+'"/></filter>'+
+  '</defs>'+
+  '<circle cx="100" cy="100" r="92" fill="url(#a'+uid+')"/>'+ dots +
+  '<path d="'+blob(100,100,R+13,5,amp*1.25,0.5)+'" fill="url(#h'+uid+')" opacity="'+(0.13+e*0.012).toFixed(2)+'"/>'+
+  '<path d="'+blob(100,100,R+5,6,amp,1.9)+'" fill="url(#g'+uid+')" opacity="'+(0.24+e*0.016).toFixed(2)+'"/>'+
+  '<path d="'+blob(100,100,R-4,5,amp*0.75,3.4)+'" fill="url(#g'+uid+')" opacity="'+(0.36+e*0.018).toFixed(2)+'"/>'+
+  '<circle cx="100" cy="100" r="'+coreR.toFixed(1)+'" fill="url(#g'+uid+')" opacity="'+coreOp.toFixed(2)+'" filter="url(#b'+uid+')"/>'+
+  '<circle cx="100" cy="100" r="'+(coreR*0.52).toFixed(1)+'" fill="#fff" opacity="'+(0.22+f*0.1).toFixed(2)+'"/>'+
+  '</svg>';
+}
+
+/* ---------- 7. THE MATCHER (doc 02 §5) ----------
+   Deterministic. If it cannot produce a true reason, it does not recommend. */
+const PLANMAP = {deep_focus:'focus', focus_sprint:'focus', retrieval:'recall', spaced:'recall', interleave:'exams'};
+const HEAVY_TOPIC = 'Quantitative Methods';
+function efficacyOf(id){ const e=S.eff[id]; return (e&&e.n>=3) ? e.sum/e.n : null; }
+function planGap(t){ const k=PLANMAP[t.id]; if(!k) return 0; const p=S.plan[k]; return Math.max(0,p.t-p.d); }
+function mostBehind(){ let best=null,g=-1; for(const k in S.plan){const p=S.plan[k],gap=(p.t-p.d)/p.t; if(gap>g){g=gap;best=p;}} return best; }
+
+function scoreTool(t){
+  const c=S.checkin, terms=[];
+  const rel = Math.max(...t.caps.map(k=>S.caps[k]||0));
+  let fit = 3;
+  if(c.e < t.pre.e) fit -= (t.pre.e - c.e);
+  if(c.f < t.pre.f) fit -= (t.pre.f - c.f);
+  if(c.s > t.pre.sMax) fit -= (c.s - t.pre.sMax) * 1.5;
+  const gap = planGap(t);
+  const ef  = efficacyOf(t.id);
+  /* capacity fit: on a high-capacity day depth is the right call; on a low one it is not */
+  const deep = (c.e>=4 && c.f>=4);
+  const capFit = deep ? (t.min>=50 ? 2 : t.min>=25 ? 1.2 : 0.4)
+                      : (t.min<=25 ? 2 : 0.6);
+
+  let score = 1.0*rel + 1.2*fit + 1.0*gap + 0.8*capFit;
+  if(ef!=null) score += 1.5*(ef-3);
+  if(S.sessionsToday.includes(t.id)) score -= 3;
+  if(!S.bio.sleep ? false : S.sleep<5 && t.min>=50) score -= 6;
+
+  /* true reason terms, strongest first */
+  if(fit>=3 && t.min>=25) terms.push({w:fit, s:'energy is '+c.e+' and focus is '+c.f+' of 5'});
+  if(c.s >= 4 && t.caps.includes('C6')) terms.push({w:5, s:'stress is '+c.s+' of 5'});
+  if(gap>0 && PLANMAP[t.id]==='focus') terms.push({w:gap+1, s:HEAVY_TOPIC+' is the heaviest item on this week\u2019s plan'});
+  if(gap>0 && PLANMAP[t.id]!=='focus') terms.push({w:gap+1, s:S.plan[PLANMAP[t.id]].label.toLowerCase()+' are '+gap+' behind this week'});
+  if(ef!=null && ef>=3.8) terms.push({w:2, s:'you have rated it '+ef.toFixed(1)+' across '+S.eff[t.id].n+' sessions'});
+  if(c.e<=2 && t.min<=25) terms.push({w:3, s:'energy is '+c.e+' of 5, so this is the shorter option'});
+  if(deep && t.min>=50) terms.push({w:4, s:'you have the capacity today for a full block'});
+  if(S.bio.sleep && S.sleep<6 && t.min<=25) terms.push({w:3, s:'you logged '+S.sleep+'h of sleep'});
+
+  terms.sort((a,b)=>b.w-a.w);
+  const picked = terms.slice(0,2).map(x=>x.s);
+  const reason = picked.length ? 'Matched because '+picked.join(', and ')+'.' : null;
+  return {t, score, reason};
+}
+function match(){
+  const c=S.checkin; if(c.e==null||c.f==null||c.s==null) return null;
+  let ranked = TOOLS.map(scoreTool).filter(x=>x.reason).sort((a,b)=>b.score-a.score);
+  let gate = null;
+  if(c.s>=5){                                   /* HARD GATE — doc 02 §5.3 */
+    const reg = ranked.find(x=>x.t.caps.includes('C6'));
+    if(reg){ ranked = [reg, ...ranked.filter(x=>x!==reg)];
+      gate = 'Stress is at the top of the scale, so regulation comes before work. The session below still keeps your week on track.'; }
+  }
+  if(S.bio.sleep && S.sleep<5){
+    gate = gate || 'You logged under five hours. No 50-minute blocks today — short sessions hold up better on short sleep.';
+  }
+  return {top:ranked[0], rest:ranked.slice(1,4), gate};
+}
+
+/* ---------- 8. SMALL RENDER HELPERS ---------- */
+const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function dots(tier,dark){ let h='<span class="dots'+(dark?' on-dark':'')+'">'; for(let i=1;i<=4;i++) h+='<i class="'+(i<=tier?'f':'')+'"></i>'; return h+'</span>'; }
+const TIERNAME={4:'Established',3:'Well supported',2:'Promising',1:'Hypothesis'};
+function chev(){ return '<svg class="chev" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'; }
+function seg(d,t){ let h='<div class="seg">'; for(let i=0;i<t;i++) h+='<i class="'+(i<d?'f':'')+'"></i>'; return h+'</div>'; }
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('on'),2600); }
+
+/* ---------- 9. SCREEN · TODAY ---------- */
+function viewToday(){
+  const c=S.checkin, m=match(), ph=phaseOf(S.cycleDay);
+  let h='<div class="pad">';
+  h+='<div class="eyebrow">Thursday · 17 December</div>';
+  h+='<h1 class="h-display">Make progress on<br>what matters.</h1>';
+  h+='<p class="lede">A plan shaped around your goal, your capacity, and what you have today.</p>';
+
+  /* creature + check-in */
+  h+='<div class="card sect" style="text-align:center;padding:14px 16px 18px">';
+  h+='<div style="margin:-2px auto 2px">'+creature(c.e,c.f,c.s,150)+'</div>';
+  if(m){
+    h+='<div class="small" style="margin:-6px 0 14px">Energy '+c.e+' · Focus '+c.f+' · Stress '+c.s+
+       (S.bio.cycle? ' · cycle day '+S.cycleDay+', '+ph.name.toLowerCase() : '')+'</div>';
+  } else {
+    h+='<div class="eyebrow mut" style="margin:-4px 0 12px">Start with your context</div>';
+  }
+  h+='<div style="text-align:left">';
+  [['e','Energy'],['f','Focus'],['s','Stress']].forEach(([k,label])=>{
+    h+='<div class="scale-row"><label>'+label+'</label><div class="scale">';
+    for(let i=1;i<=5;i++) h+='<button class="'+(c[k]===i?'on':'')+'" onclick="setCheck(\''+k+'\','+i+')">'+i+'</button>';
+    h+='</div></div>';
+  });
+  h+='<div class="scale-legend"><span>1 low</span><span>5 high</span></div>';
+  h+='</div>';
+  h+='<p class="tiny" style="margin:14px 0 0;text-align:left">This is a personal check-in, not a score. Your cycle or biology never determines what you can do.</p>';
+  h+='</div>';
+
+  if(!m){
+    h+='<div class="card lilac sect"><div class="body" style="color:var(--muted)">Set all three and the matcher will choose a method — and tell you exactly why it chose it.</div></div>';
+  } else {
+    /* gate notice */
+    if(m.gate) h+='<div class="card coral sect"><div class="eyebrow coral">Before anything else</div><div class="body">'+esc(m.gate)+'</div></div>';
+
+    /* the match */
+    h+='<div class="sect"><div class="sect-head"><div class="eyebrow">Your suggested method</div>'+
+       '<span class="badge amber">Personalised</span></div>';
+    h+='<div class="card" style="border-color:var(--lilac-3);background:var(--lilac)">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">'+
+       '<div><div class="h-card">'+esc(m.top.t.n)+'</div>'+
+       '<div class="small" style="margin-top:3px">'+m.top.t.min+' min · '+esc(m.top.t.cat.toLowerCase())+'</div></div>'+
+       '<div style="text-align:right;flex:0 0 auto">'+dots(m.top.t.tier)+'<div class="tiny" style="margin-top:4px">'+TIERNAME[m.top.t.tier]+'</div></div></div>';
+    h+='<div class="body" style="margin-top:11px">'+esc(m.top.t.what)+'</div>';
+    h+='<div class="card flat" style="background:#fff;margin-top:12px;padding:11px 12px;border-color:var(--line)">'+
+       '<div class="eyebrow mut" style="margin-bottom:5px">Why this one</div>'+
+       '<div class="body" style="font-size:12.3px">'+esc(m.top.reason)+'</div></div>';
+    h+='<div style="display:flex;gap:8px;margin-top:12px">'+
+       '<button class="btn btn-i" onclick="openSession(\''+m.top.t.id+'\')">Start this session</button>'+
+       '<button class="btn btn-light btn-sm" style="flex:0 0 auto;padding-left:16px;padding-right:16px" onclick="openTool(\''+m.top.t.id+'\')">Details</button></div>';
+    h+='</div></div>';
+
+    /* alternatives */
+    h+='<div class="sect"><div class="eyebrow mut">Also available today</div><div class="card flat" style="padding:2px 16px">';
+    m.rest.forEach(x=>{
+      h+='<button class="row" onclick="openTool(\''+x.t.id+'\')"><div class="row-main"><b>'+esc(x.t.n)+'</b>'+
+         '<span>'+x.t.min+' min · '+esc(x.t.cat.toLowerCase())+'</span></div>'+dots(x.t.tier)+chev()+'</button>';
+    });
+    h+='</div></div>';
+  }
+
+  /* priority */
+  h+='<div class="sect"><div class="card dark">';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">'+
+     '<div class="eyebrow" style="color:rgba(255,255,255,.55);margin:0">Your current priority</div>'+
+     '<span class="badge ghost">Active</span></div>';
+  h+='<div class="h-card" style="color:#fff">'+esc(S.goal.statement)+'</div>';
+  h+='<div class="small" style="margin-top:6px">Exam '+S.goal.date+'. On pace at '+S.goal.pct+'% of study hours complete.</div>';
+  h+='<div class="pbar" style="background:rgba(255,255,255,.16);margin-top:12px"><i style="background:#fff;width:'+S.goal.pct+'%"></i></div>';
+  h+='<button class="btn btn-light" style="margin-top:14px" onclick="go(\'goals\')">View my plan</button>';
+  h+='</div></div>';
+
+  /* principle */
+  h+='<div class="sect"><div class="card amber"><div class="tagline">Your biology is information.<br>Not a limitation.</div>'+
+     '<div class="small" style="margin-top:8px">The app learns your individual patterns instead of assuming every woman experiences the same thing.</div></div></div>';
+
+  return h+'</div>';
+}
+function setCheck(k,v){ S.checkin[k]=v; save(); render(); }
+
+/* ---------- 10. SCREEN · GOALS ---------- */
+function viewGoals(){
+  const p=S.plan;
+  let h='<div class="pad">';
+  h+='<div class="eyebrow">Primary goal</div>';
+  h+='<h1 class="h-display">'+esc(S.goal.statement)+'</h1>';
+  h+='<p class="lede">Exam '+S.goal.date+'. On pace at '+S.goal.pct+'% of study hours complete.</p>';
+  h+='<div class="pbar" style="margin-top:14px"><i style="width:'+S.goal.pct+'%"></i></div>';
+
+  h+='<div class="sect"><div class="sect-head"><h3 class="h-sec">This week</h3><span class="badge '+(S.planAdjusted?'amber':'sage')+'">'+(S.planAdjusted?'Adjusted':'On pace')+'</span></div>';
+  h+='<div class="card flat">';
+  ['focus','exams','recall'].forEach(k=>{
+    const x=p[k];
+    h+='<div style="padding:11px 0;border-bottom:1px solid var(--line)">'+
+       '<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:13px;font-weight:600">'+x.label+'</b>'+
+       '<span class="small" style="font-variant-numeric:tabular-nums">'+x.d+' of '+x.t+'</span></div>'+seg(x.d,x.t)+'</div>';
+  });
+  h+='<div style="padding-top:13px">';
+  if(S.planAdjusted) h+='<div class="card coral" style="margin-bottom:11px;padding:11px 12px"><div class="body" style="font-size:12.3px">'+esc(S.planAdjusted)+'</div></div>';
+  h+='<button class="btn btn-ghost" onclick="openReplan()">Adjust this week\u2019s plan</button></div>';
+  h+='</div></div>';
+
+  /* capability chain — the differentiator, made visible */
+  h+='<div class="sect"><div class="sect-head"><h3 class="h-sec">What this goal needs</h3></div>';
+  h+='<p class="small" style="margin:-4px 0 12px">Your goal is broken into trainable capabilities. These weights decide which methods get matched to you — change them if we read it wrong.</p>';
+  h+='<div class="capgrid">';
+  Object.keys(S.caps).sort((a,b)=>S.caps[b]-S.caps[a]).forEach(k=>{
+    if(k==='C14' && !S.bio.cycle) return;
+    h+='<div class="cap"><div class="cap-main"><b>'+CAPS[k].n+'</b><span>'+CAPS[k].d+'</span></div><div class="wsel">';
+    for(let i=1;i<=3;i++) h+='<button class="'+(S.caps[k]===i?'on':'')+'" onclick="setCap(\''+k+'\','+i+')">'+i+'</button>';
+    h+='</div></div>';
+  });
+  h+='</div></div>';
+
+  h+='<div class="divider"></div>';
+  h+='<div class="eyebrow mut">Second goal</div>';
+  h+='<h3 class="h-sec">Half marathon in April</h3>';
+  h+='<p class="small" style="margin-top:6px">3 runs a week. Week 3 of 14, 2 of 3 runs done.</p>';
+  h+='<div class="pbar" style="margin-top:10px"><i style="width:21%"></i></div>';
+  h+='<p class="tiny" style="margin-top:18px">Cadence holds at most two goals. A third would mean no allocation decision could be made, because everything would be a priority.</p>';
+  return h+'</div>';
+}
+function setCap(k,v){ S.caps[k]=v; save(); render(); toast('Capability weight updated — matching recalculated.'); }
+
+/* ---------- 11. SCREEN · TOOLKIT ---------- */
+function viewToolkit(){
+  const groups=[
+    ['Matched to '+S.goal.statement, ['retrieval','deep_focus','spaced','interleave','ifthen','focus_sprint']],
+    ['For stress and setbacks', ['reset2','worry','thought','setback','sigh']],
+    ['Keep the plan alive', ['replan']]
+  ];
+  let h='<div class="pad">';
+  h+='<div class="eyebrow">Your toolkit</div>';
+  h+='<h1 class="h-display">Methods that fit<br>your goals.</h1>';
+  h+='<p class="lede">Twelve methods, not a library. Each one shows how strong the evidence is — filled dots mean stronger evidence.</p>';
+  groups.forEach(([title,ids])=>{
+    h+='<div class="sect"><div class="eyebrow mut">'+esc(title)+'</div><div class="card flat" style="padding:2px 16px">';
+    ids.forEach(id=>{
+      const t=T(id), ef=efficacyOf(id);
+      h+='<button class="row" onclick="openTool(\''+id+'\')"><div class="row-main"><b>'+esc(t.n)+'</b>'+
+         '<span>'+t.min+' min · '+esc(t.cat.toLowerCase())+(ef?' · your average '+ef.toFixed(1):'')+'</span></div>'+
+         dots(t.tier)+chev()+'</button>';
+    });
+    h+='</div></div>';
+  });
+  h+='<div class="sect"><div class="card lilac"><div class="eyebrow">How tiers work</div>'+
+     '<div class="body">Four filled dots means replicated across independent labs. One means plausible but untested for this use. We keep four-dot rare on purpose — if most of the library were four dots, the scale would mean nothing.</div></div></div>';
+  return h+'</div>';
+}
+
+/* ---------- 12. SCREEN · PATTERNS ---------- */
+function cycleChart(){
+  const W=320,H=132,L=16,R=8,TOP=10,BOT=112;
+  const x=d=>L+((d-1)/27)*(W-L-R), y=v=>BOT-((v-1)/4)*(BOT-TOP);
+  let h='<svg class="chart" viewBox="0 0 '+W+' '+H+'">';
+  /* grid */
+  [1,3,5].forEach(v=>{ h+='<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="rgba(28,21,56,.08)" stroke-width="1"/>'+
+    '<text x="2" y="'+(y(v)+3.5)+'" font-size="8" fill="rgba(28,21,56,.38)">'+v+'</text>'; });
+  /* the window her data favours */
+  h+='<rect x="'+x(8)+'" y="'+TOP+'" width="'+(x(14)-x(8))+'" height="'+(BOT-TOP)+'" fill="#4733A8" opacity=".10"/>';
+  h+='<text x="'+((x(8)+x(14))/2)+'" y="'+(TOP+8)+'" font-size="7.5" font-weight="700" fill="#B8821A" text-anchor="middle" letter-spacing=".04em">HIGHER IN YOUR DATA</text>';
+  /* individual observations */
+  HIST.forEach(o=>{ h+='<circle cx="'+(x(o.day)+(o.cycle-1)*1.9).toFixed(1)+'" cy="'+y(o.focus).toFixed(1)+'" r="1.5" fill="#4733A8" opacity=".26"/>'; });
+  /* average line */
+  const raw=cycleAvg();
+  const avg=raw.map((_,i)=>{ const w=[raw[(i-1+28)%28],raw[i],raw[(i+1)%28]]; return w.reduce((a,b)=>a+b,0)/3; });
+  let d=''; avg.forEach((v,i)=>{ d+=(i?'L':'M')+x(i+1).toFixed(1)+','+y(v).toFixed(1); });
+  h+='<path d="'+d+'" fill="none" stroke="#1C1538" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>';
+  /* today */
+  h+='<line x1="'+x(S.cycleDay)+'" y1="'+TOP+'" x2="'+x(S.cycleDay)+'" y2="'+BOT+'" stroke="#CE5740" stroke-width="1.3"/>';
+  h+='<circle cx="'+x(S.cycleDay)+'" cy="'+y(avg[S.cycleDay-1])+'" r="3.4" fill="#CE5740"/>';
+  h+='<text x="'+x(S.cycleDay)+'" y="'+(BOT+11)+'" font-size="8" font-weight="600" fill="#CE5740" text-anchor="middle">Today</text>';
+  /* x labels */
+  [1,7,14,21,28].forEach(dd=>{ h+='<text x="'+x(dd)+'" y="'+(H-2)+'" font-size="8" fill="rgba(28,21,56,.38)" text-anchor="middle">'+dd+'</text>'; });
+  return h+'</svg>';
+}
+
+function viewPatterns(){
+  const c=S.checkin, hasBio=S.bio.cycle;
+  const inw=WINDOW_AVG.inw.toFixed(1), out=WINDOW_AVG.out.toFixed(1);
+  let h='<div class="pad">';
+  h+='<div class="eyebrow">Your patterns</div>';
+  h+='<h1 class="h-display">What holds true<br>for you.</h1>';
+  h+='<p class="lede">Not a score, and not a verdict. Patterns from your own check-ins, each one labelled with how much weight it deserves.</p>';
+
+  /* creature, full */
+  h+='<div class="card sect" style="text-align:center;padding:20px 16px 18px;background:linear-gradient(170deg,#F7F4FE,#FDFCFA);border-color:var(--lilac-3)">';
+  h+=creature(c.e||3,c.f||3,c.s||3,206);
+  h+='<div class="small" style="margin-top:4px;max-width:260px;margin-left:auto;margin-right:auto">Your state today, drawn from your own check-in. It has no needs, no streak and no opinion — it is a mirror, not a pet.</div>';
+  h+='</div>';
+
+  if(hasBio){
+    h+='<div class="sect"><h3 class="h-sec">Your focus across a cycle</h3>';
+    h+='<p class="small" style="margin:7px 0 10px">Self-rated focus from your last three cycles. Each dot is one day; the line is a three-day rolling average.</p>';
+    h+='<div class="card flat" style="padding:14px 10px 8px">'+cycleChart()+'</div>';
+
+    /* three evidence sources — the core of the product */
+    h+='<div class="card flat" style="margin-top:12px">';
+    h+='<div style="display:flex;gap:11px;align-items:flex-start;padding-bottom:13px;border-bottom:1px solid var(--line)">'+
+       '<i class="srcmark data"></i><div><b style="font-size:12.6px;font-weight:600">Your data</b>'+
+       '<div class="small" style="margin-top:3px">Focus averaged '+inw+' on days 8 to 14 against '+out+' on other days. It was higher in that window in 3 of 3 cycles.</div></div></div>';
+    h+='<div style="display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)">'+
+       '<i class="srcmark research"></i><div><b style="font-size:12.6px;font-weight:600">Research</b>'+
+       '<div class="small" style="margin-top:3px">Reviews find cycle effects on cognition are small and inconsistent across studies, with large differences between individuals. Your own pattern leads here, not the literature.</div></div></div>';
+    h+='<div style="display:flex;gap:11px;align-items:flex-start;padding-top:13px">'+
+       '<i class="srcmark hypo"></i><div><b style="font-size:12.6px;font-weight:600">Hypothesis to test</b>'+
+       '<div class="small" style="margin-top:3px">Short sleep in the days before day 20 may be driving the late-cycle dip rather than the phase itself. Needs two more cycles of sleep logs to separate them.</div></div></div>';
+    h+='</div></div>';
+  } else {
+    h+='<div class="card lilac sect"><div class="eyebrow">Cycle layer off</div>'+
+       '<div class="body">You have turned off cycle data, so no cycle patterns are shown and none are stored. Everything below still works — energy, focus, stress and sleep carry the product on their own.</div></div>';
+  }
+
+  /* the discovery card — three parts + her response */
+  h+='<div class="sect"><div class="sect-head"><h3 class="h-sec">A discovery</h3><span class="badge amber">Your data</span></div>';
+  h+='<div class="card">';
+  h+='<div class="eyebrow mut">What we noticed</div>';
+  h+='<div class="body">Across 11 sessions, your focus ratings after a Deep focus block averaged 3.7. After a Retrieval practice session they averaged 4.2 — and retrieval sessions were far less likely to be abandoned early.</div>';
+  h+='<div class="eyebrow mut" style="margin-top:15px">What it might mean</div>';
+  h+='<div class="body">Retrieval is effortful but self-pacing, so it tolerates a mediocre day better than a long uninterrupted block does. '+dots(4)+' <span class="tiny">Established — the testing effect is one of the best-replicated findings in learning research.</span></div>';
+  h+='<div class="eyebrow mut" style="margin-top:15px">Something to try</div>';
+  h+='<div class="body">On days when energy is 3 or below, take the retrieval session first and keep the deep block for a day you rate 4 or 5.</div>';
+  h+='<div class="divider" style="margin:16px 0 12px"></div>';
+  h+='<div class="tiny">Does this match your experience?</div><div class="resp">';
+  ['This feels like me','I hadn\u2019t thought of that','That doesn\u2019t sound like me'].forEach((lbl,i)=>{
+    h+='<button class="'+(S.insights.d1===i?'on':'')+'" onclick="respond(\'d1\','+i+')">'+lbl+'</button>';
+  });
+  h+='</div>';
+  if(S.insights.d1===2) h+='<div class="card coral" style="margin-top:12px;padding:11px 12px"><div class="body" style="font-size:12.2px">Noted. This family of insight is down-weighted for you for 60 days. Your disagreement is data — if enough women reject an insight type, the insight is wrong, not the women.</div></div>';
+  if(S.insights.d1===0) h+='<div class="card sage" style="margin-top:12px;padding:11px 12px"><div class="body" style="font-size:12.2px">Confirmed. Retrieval practice is weighted up for your low-energy days from tomorrow.</div></div>';
+  h+='</div></div>';
+
+  /* null-result card — the thing competitors cannot say */
+  h+='<div class="sect"><div class="card flat" style="border-style:dashed;border-color:var(--line-2)">'+
+     '<div style="display:flex;gap:11px;align-items:flex-start"><i class="srcmark hypo"></i><div>'+
+     '<b style="font-size:12.6px;font-weight:600">No reliable mood pattern yet</b>'+
+     '<div class="small" style="margin-top:3px">Thirty-eight check-ins, no consistent relationship between cycle day and your stress ratings. That is a real finding, not a gap — plenty of women do not have one.</div>'+
+     '</div></div></div></div>';
+
+  /* data controls */
+  h+='<div class="sect"><div class="sect-head"><h3 class="h-sec">Your data</h3></div>';
+  h+='<div class="card flat">';
+  [['cycle','Cycle day and period dates','Encrypted with a key only you hold'],
+   ['symptoms','Symptoms','Optional, never shared'],
+   ['sleep','Sleep hours','Currently the strongest predictor of your focus']].forEach(([k,n,d])=>{
+    h+='<div class="row" style="cursor:default"><div class="row-main"><b>'+n+'</b><span>'+d+'</span></div>'+
+       '<button class="toggle '+(S.bio[k]?'on':'')+'" onclick="toggleBio(\''+k+'\')"></button></div>';
+  });
+  h+='</div>';
+  h+='<div style="display:flex;gap:8px;margin-top:11px">'+
+     '<button class="btn btn-light btn-sm" style="flex:1" onclick="toast(\'Export generated — machine-readable JSON, everything we hold.\')">Export everything</button>'+
+     '<button class="btn btn-light btn-sm" style="flex:1;color:var(--coral);border-color:rgba(206,87,64,.3)" onclick="deleteBio()">Delete cycle data</button></div>';
+  h+='<p class="tiny" style="margin-top:11px">Deleting removes it from primary storage, replicas and backups within 30 days, and regenerates any insight that used it rather than leaving the conclusion on screen.</p>';
+  h+='</div>';
+  return h+'</div>';
+}
+function respond(k,v){ S.insights[k]=v; save(); render(); }
+function toggleBio(k){ S.bio[k]=!S.bio[k]; save(); render(); toast(S.bio[k]? 'Turned on.' : 'Turned off. Nothing further is stored for this field.'); }
+function deleteBio(){
+  S.bio.cycle=false; S.bio.symptoms=false; save(); render();
+  toast('Cycle and symptom data deleted. Two insights were withdrawn because they relied on it.');
+}
+
+/* ---------- 13. SHEETS ---------- */
+function openSheet(html){ document.getElementById('sheetBody').innerHTML=html;
+  document.getElementById('sheet').classList.add('on'); document.getElementById('scrim').classList.add('on'); }
+function closeSheet(){ document.getElementById('sheet').classList.remove('on'); document.getElementById('scrim').classList.remove('on'); }
+
+function openTool(id){
+  const t=T(id), ef=efficacyOf(id), e=S.eff[id];
+  let h='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px">';
+  h+='<h2 class="h-sec" style="font-size:24px">'+esc(t.n)+'</h2></div>';
+  h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:18px">'+dots(t.tier)+
+     '<span class="small">'+TIERNAME[t.tier]+' · '+t.min+' min · '+esc(t.cat.toLowerCase())+'</span></div>';
+  h+='<div class="eyebrow mut">What it is</div><div class="body" style="margin-bottom:15px">'+esc(t.what)+'</div>';
+  h+='<div class="eyebrow mut">Why it works</div><div class="body" style="margin-bottom:15px">'+esc(t.why)+'</div>';
+  h+='<div class="eyebrow mut">What the research shows</div><div class="body" style="margin-bottom:15px">'+esc(t.res)+'</div>';
+  if(ef!=null){
+    h+='<div class="card amber" style="margin-bottom:15px"><div class="eyebrow amber">Your results</div>'+
+       '<div class="body">You have rated this <b>'+ef.toFixed(1)+' of 5</b> across '+e.n+' sessions'+
+       (ef>=3.8?' — above your average, so it is weighted up in matching.':'.')+'</div></div>';
+  }
+  h+='<div class="eyebrow mut">It builds</div><div class="body" style="margin-bottom:18px">'+
+     t.caps.map(k=>CAPS[k].n).join(' · ')+'</div>';
+  h+='<button class="btn btn-i" onclick="closeSheet();openSession(\''+id+'\')">Start session</button>';
+  openSheet(h);
+}
+
+function openReplan(){
+  const opts=[
+    {k:'keep', n:'Keep the plan as is', d:'5 focus blocks, 2 practice exams, 3 recall sessions.', f:'On pace for 4 March', ok:true},
+    {k:'front', n:'Front-load the heavy blocks', d:'Move the two Quantitative Methods blocks to Friday and Saturday, cycle days 10 and 11, when your focus runs higher in your data.', f:'On pace for 4 March', ok:true},
+    {k:'light', n:'Lighter week', d:'4 focus blocks and 4 recall sessions. Lower load, same topics.', f:'One block behind, recoverable in week 5', ok:false}
+  ];
+  let h='<h2 class="h-sec" style="font-size:23px;margin-bottom:6px">Adjust this week\u2019s plan</h2>';
+  h+='<p class="small" style="margin-bottom:16px">Options based on your plan and your pattern data. You choose — re-planning is how the plan stays alive, not a concession.</p>';
+  opts.forEach(o=>{
+    h+='<button class="opt" style="align-items:flex-start" onclick="applyPlan(\''+o.k+'\')"><div class="opt-main">'+
+       '<b>'+esc(o.n)+'</b><span>'+esc(o.d)+'</span>'+
+       '<span style="margin-top:7px;color:'+(o.ok?'var(--sage)':'var(--amber)')+';font-weight:600">'+o.f+'</span></div></button>';
+  });
+  h+='<p class="tiny" style="margin-top:12px">No option is framed as failure, and none of them moves the exam date. The deadline is the fixed point; the week is the variable.</p>';
+  openSheet(h);
+}
+function applyPlan(k){
+  if(k==='keep'){ S.planAdjusted=null; toast('Plan kept as is. Still on pace for 4 March.'); }
+  if(k==='front'){ S.planAdjusted='Heavy blocks moved to Friday and Saturday — cycle days 10 and 11, where your focus runs higher in your own data.'; toast('Plan updated. Heavy work moved to days 10 and 11.'); }
+  if(k==='light'){ S.plan.focus.t=4; S.plan.recall.t=4; S.planAdjusted='Lighter week: 4 focus blocks and 4 recall sessions. One block behind, recoverable in week 5.'; toast('Plan updated. One block behind, recoverable in week 5.'); }
+  save(); closeSheet(); go('goals');
+}
+
+/* ---------- 14. SESSION RUNNER ---------- */
+let SESS=null;
+function openSession(id){
+  const t=T(id); SESS={id, total:t.min*60, left:t.min*60, running:false, timer:null};
+  const full=document.getElementById('full');
+  full.innerHTML =
+   '<div style="flex:1;display:flex;flex-direction:column;background:linear-gradient(170deg,#2A1F5C,#1C1538);color:#fff">'+
+   '<div class="statusbar" style="background:transparent;color:#fff"><span>9:41</span><span class="sb-r">●●●</span></div>'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 22px 0">'+
+     '<button onclick="endSession(false)" style="font-size:13px;color:rgba(255,255,255,.7);font-weight:500">Close</button>'+
+     '<span style="font-size:12px;color:rgba(255,255,255,.7);font-weight:500">'+t.min+' min</span></div>'+
+   '<div class="timer-wrap">'+
+     '<div class="eyebrow" style="color:rgba(255,255,255,.5)">'+esc(t.cat)+'</div>'+
+     '<div class="h-sec" style="color:#fff;font-size:24px;margin-bottom:16px">'+esc(t.n)+'</div>'+
+     '<div class="timer" id="tClock">'+fmt(SESS.left)+'</div>'+
+     '<div class="ringwrap"><i id="tBar" style="width:0%"></i></div>'+
+     '<div class="precommit">'+t.pre_commit.map(p=>'<div><span style="opacity:.5">—</span>'+esc(p)+'</div>').join('')+'</div>'+
+   '</div>'+
+   '<div style="padding:16px 22px 26px;display:flex;gap:9px">'+
+     '<button class="btn btn-light" id="tGo" style="flex:1 1 0" onclick="toggleTimer()">Start</button>'+
+     '<button class="btn" style="background:rgba(255,255,255,.14);color:#fff;flex:0 0 128px" onclick="endSession(true)">Finish early</button>'+
+   '</div>'+
+   '<div style="padding:0 22px 22px"><label class="tiny" style="color:rgba(255,255,255,.5);display:flex;gap:7px;align-items:center">'+
+     '<input type="checkbox" id="tFast" checked style="accent-color:#fff"> Demo speed — 1 second equals 1 minute</label></div>'+
+   '</div>';
+  full.classList.add('on');
+}
+function fmt(s){ const m=Math.floor(s/60), x=s%60; return m+':'+String(x).padStart(2,'0'); }
+function toggleTimer(){
+  if(!SESS) return;
+  const btn=document.getElementById('tGo');
+  if(SESS.running){ clearInterval(SESS.timer); SESS.running=false; btn.textContent='Resume'; return; }
+  SESS.running=true; btn.textContent='Pause';
+  SESS.timer=setInterval(()=>{
+    const fast=document.getElementById('tFast').checked;
+    SESS.left -= fast?60:1;
+    if(SESS.left<=0){ SESS.left=0; clearInterval(SESS.timer); endSession(true); return; }
+    document.getElementById('tClock').textContent=fmt(SESS.left);
+    document.getElementById('tBar').style.width=(100*(1-SESS.left/SESS.total))+'%';
+  }, 1000);
+}
+function endSession(completed){
+  if(SESS&&SESS.timer) clearInterval(SESS.timer);
+  if(!completed){ document.getElementById('full').classList.remove('on'); SESS=null; return; }
+  const t=T(SESS.id);
+  document.getElementById('full').innerHTML =
+   '<div style="flex:1;display:flex;flex-direction:column;background:linear-gradient(170deg,#2A1F5C,#1C1538);color:#fff">'+
+   '<div class="statusbar" style="background:transparent;color:#fff"><span>9:41</span><span class="sb-r">●●●</span></div>'+
+   '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px">'+
+     '<div class="eyebrow" style="color:rgba(255,255,255,.5)">Session complete</div>'+
+     '<h2 class="h-sec" style="color:#fff;font-size:26px;margin-bottom:10px">'+esc(t.n)+'</h2>'+
+     '<p style="font-size:13px;line-height:1.6;color:rgba(255,255,255,.72);margin:0 0 24px">How was your focus during it? This rating adds a point to your pattern chart and changes which methods get matched to you next.</p>'+
+     '<div style="display:flex;gap:7px">'+[1,2,3,4,5].map(i=>
+        '<button onclick="rate('+i+')" style="flex:1;height:52px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center">'+i+'</button>').join('')+'</div>'+
+     '<div style="display:flex;justify-content:space-between;margin-top:9px;font-size:11px;color:rgba(255,255,255,.5)"><span>Scattered</span><span>Fully absorbed</span></div>'+
+   '</div>'+
+   '<div style="padding:0 24px 30px"><button class="btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="endSession(false)">Skip rating</button></div>'+
+   '</div>';
+}
+function rate(v){
+  const id=SESS.id, t=T(id);
+  S.eff[id]=S.eff[id]||{n:0,sum:0}; S.eff[id].n++; S.eff[id].sum+=v;
+  S.sessionsToday.push(id);
+  const k=PLANMAP[id]; if(k && S.plan[k].d<S.plan[k].t) S.plan[k].d++;
+  if(k) S.goal.pct=Math.min(100,S.goal.pct+2);
+  save();
+  document.getElementById('full').classList.remove('on'); SESS=null;
+  render();
+  const ef=efficacyOf(id);
+  toast('Logged and added to your plan. '+t.n+' now averages '+ef.toFixed(1)+' for you'+(v>=4?' — weighted up in matching.':'.'));
+}
+
+/* ---------- 15. ONBOARDING (doc 02 §10.1) ---------- */
+const OB_GOALS=[
+  {k:'cfa', n:'Pass CFA Level I', d:'Exam 4 March · ~300 study hours · verified by result'},
+  {k:'thesis', n:'Defend my thesis', d:'Defence 12 April · ~220 writing hours · verified by committee'},
+  {k:'half', n:'Run a half marathon', d:'Race 19 April · 14-week plan · verified by finish time'},
+  {k:'promo', n:'Something without a date', d:'We will ask you to give it one — see why on the next screen'}
+];
+let obSel={goal:'cfa', hours:12, bio:{cycle:true,symptoms:true,sleep:true}};
+
+function renderOb(){
+  const step=S.obStep;
+  document.getElementById('obProg').innerHTML=[0,1,2,3,4].map(i=>'<i class="'+(i<=step?'f':'')+'"></i>').join('');
+  let h='', foot='';
+
+  if(step===0){
+    h ='<div style="padding-top:34px;text-align:center">'+creature(4,4,2,190)+'</div>';
+    h+='<div style="text-align:center;padding:0 4px">';
+    h+='<h1 class="h-display" style="font-size:33px">A development system<br>for women with<br>a deadline.</h1>';
+    h+='<p class="lede" style="max-width:300px;margin:14px auto 0">Cadence turns one goal into the capabilities it needs, matches each to a vetted method, and learns from your own data which conditions produce your best work.</p>';
+    h+='</div>';
+    h+='<div class="card amber" style="margin-top:26px"><div class="tagline" style="font-size:15px">Your biology is information.<br>Not a limitation.</div></div>';
+    foot='<button class="btn btn-p" onclick="obNext()">Begin</button>';
+  }
+
+  if(step===1){
+    h ='<div class="eyebrow">Step one · direction</div>';
+    h+='<h1 class="h-display" style="font-size:27px">What are you working toward?</h1>';
+    h+='<p class="lede">One goal with a date and someone other than you to judge it. That is what makes a plan possible.</p>';
+    h+='<div style="margin-top:20px">';
+    OB_GOALS.forEach(g=>{
+      h+='<button class="opt '+(obSel.goal===g.k?'on':'')+'" onclick="obPick(\''+g.k+'\')"><div class="opt-main">'+
+         '<b>'+esc(g.n)+'</b><span>'+esc(g.d)+'</span></div><span class="radio"></span></button>';
+    });
+    h+='</div>';
+    if(obSel.goal==='promo'){
+      h+='<div class="card coral" style="margin-top:4px"><div class="eyebrow coral">We would push back</div>'+
+         '<div class="body">An undated goal cannot be allocated against, re-planned, or proven. We would ask you to convert it into a dated proxy — "lead the Q2 offsite on 14 April" — or tell you honestly that Cadence will not help you much yet. Refusing a user is cheaper than three weeks of your time.</div></div>';
+    }
+    foot='<button class="btn btn-p" onclick="obNext()">'+(obSel.goal==='promo'?'I understand — use the CFA example':'Continue')+'</button>';
+  }
+
+  if(step===2){
+    h ='<div class="eyebrow">Step two · capabilities</div>';
+    h+='<h1 class="h-display" style="font-size:27px">What that goal actually needs.</h1>';
+    h+='<p class="lede">We break the goal into trainable capabilities. These weights decide which methods you get matched to. Change any of them — you know your situation better than our map does.</p>';
+    h+='<div class="capgrid" style="margin-top:18px">';
+    Object.keys(S.caps).sort((a,b)=>S.caps[b]-S.caps[a]).forEach(k=>{
+      h+='<div class="cap"><div class="cap-main"><b>'+CAPS[k].n+'</b><span>'+CAPS[k].d+'</span></div><div class="wsel">';
+      for(let i=1;i<=3;i++) h+='<button class="'+(S.caps[k]===i?'on':'')+'" onclick="obCap(\''+k+'\','+i+')">'+i+'</button>';
+      h+='</div></div>';
+    });
+    h+='</div>';
+    h+='<p class="tiny" style="margin-top:14px">This screen is deliberately visible. Most apps hide the logic that picks your content; the whole point here is that you can see it and argue with it.</p>';
+    foot='<button class="btn btn-p" onclick="obNext()">Continue</button>';
+  }
+
+  if(step===3){
+    h ='<div class="eyebrow">Step three · capacity</div>';
+    h+='<h1 class="h-display" style="font-size:27px">How much time is actually there?</h1>';
+    h+='<p class="lede">Not how much you wish you had. The real number, on a normal week.</p>';
+    h+='<div style="margin-top:22px">';
+    [[8,'8 hours a week','Tight. We will prioritise hard and tell you what we dropped.'],
+     [12,'12 hours a week','Realistic for most people working full time.'],
+     [18,'18 hours a week','Ambitious. Sustainable for a few weeks, not eleven.']].forEach(([v,n,d])=>{
+      h+='<button class="opt '+(obSel.hours===v?'on':'')+'" onclick="obHours('+v+')"><div class="opt-main">'+
+         '<b>'+n+'</b><span>'+d+'</span></div><span class="radio"></span></button>';
+    });
+    h+='</div>';
+    const remain = Math.round(S.goal.hours*(1-S.goal.pct/100)), reach = obSel.hours*11, diff = remain-reach;
+    h+='<div class="card '+(diff>0?'coral':'sage')+'" style="margin-top:6px"><div class="body">You have <b>'+remain+' hours</b> of the curriculum left and 11 weeks to do it in. At '+obSel.hours+' hours a week you reach <b>'+reach+'</b>.'+
+       (diff>0 ? ' That is <b>'+diff+' hours short</b>. We will tell you each week what got dropped rather than pretending the plan fits — and we would rather say this now than at week nine.' : ' That clears it with '+Math.abs(diff)+' hours of margin.')+'</div></div>';
+    foot='<button class="btn btn-p" onclick="obNext()">Continue</button>';
+  }
+
+  if(step===4){
+    h ='<div class="eyebrow">Step four · optional</div>';
+    h+='<h1 class="h-display" style="font-size:27px">Biology, if you want it.</h1>';
+    h+='<p class="lede">This is genuinely optional and the product works fully without it. Each field is separate, each one is revocable, and none of it is ever shared with anyone.</p>';
+    h+='<div class="card flat" style="margin-top:18px">';
+    [['cycle','Cycle day and period dates','Encrypted with a key only you hold. Never leaves EU storage.'],
+     ['symptoms','Symptoms','Pain, sleep disruption, mood. Optional within optional.'],
+     ['sleep','Sleep hours','Better evidenced than cycle phase for predicting focus.']].forEach(([k,n,d])=>{
+      h+='<div class="row" style="cursor:default"><div class="row-main"><b>'+n+'</b><span>'+d+'</span></div>'+
+         '<button class="toggle '+(obSel.bio[k]?'on':'')+'" onclick="obBio(\''+k+'\')"></button></div>';
+    });
+    h+='</div>';
+    h+='<div class="card coral" style="margin-top:12px"><div class="eyebrow coral">What we will not do with it</div>'+
+       '<div class="body">We will not tell you what your phase means. Reviews find cycle effects on cognition are small and inconsistent, with large differences between women. We will look for <em>your</em> pattern, tell you plainly if there is not one, and never make a recommendation where phase is the only reason.</div></div>';
+    foot='<button class="btn btn-p" onclick="obFinish()">'+(Object.values(obSel.bio).some(Boolean)?'Start — first check-in':'Start without biology data')+'</button>'+
+         '<button class="btn" style="margin-top:7px;color:var(--muted);font-size:12.3px;font-weight:500" onclick="obSkipBio()">Skip all of this for now</button>';
+  }
+
+  document.getElementById('obBody').innerHTML=h;
+  document.getElementById('obFoot').innerHTML=foot;
+}
+function obPick(k){ obSel.goal=k; renderOb(); }
+function obCap(k,v){ S.caps[k]=v; renderOb(); }
+function obHours(v){ obSel.hours=v; renderOb(); }
+function obBio(k){ obSel.bio[k]=!obSel.bio[k]; renderOb(); }
+function obNext(){ S.obStep++; save(); renderOb(); document.getElementById('obBody').scrollTop=0; }
+function obSkipBio(){ obSel.bio={cycle:false,symptoms:false,sleep:false}; obFinish(); }
+function obFinish(){
+  S.bio={...obSel.bio}; S.onboarded=true; save();
+  document.getElementById('ob').classList.add('gone');
+  render();
+  setTimeout(()=>toast('Three taps below and you will have your first match — with the reason it was chosen.'),700);
+}
+
+/* ---------- 16. SHELL ---------- */
+const TABS=[
+  ['today','Today','<path d="M10.5 1.8v2M10.5 17.2v2M1.8 10.5h2M17.2 10.5h2M4.3 4.3l1.4 1.4M15.3 15.3l1.4 1.4M4.3 16.7l1.4-1.4M15.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.5" cy="10.5" r="4" stroke="currentColor" stroke-width="1.5"/>'],
+  ['goals','Goals','<circle cx="10.5" cy="10.5" r="8.2" stroke="currentColor" stroke-width="1.5"/><circle cx="10.5" cy="10.5" r="4.2" stroke="currentColor" stroke-width="1.5"/><circle cx="10.5" cy="10.5" r="1.3" fill="currentColor"/>'],
+  ['toolkit','Toolkit','<rect x="2.3" y="2.3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.5"/><rect x="11.7" y="2.3" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.5"/><rect x="2.3" y="11.7" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.5"/><rect x="11.7" y="11.7" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.5"/>'],
+  ['patterns','Patterns','<path d="M2 14.5l4.2-4.6 3.3 2.8 4.1-5.4 5.4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.2" cy="9.9" r="1.5" fill="currentColor"/><circle cx="13.6" cy="7.3" r="1.5" fill="currentColor"/>']
+];
+const PILLS={today:'Week 3 of 11', goals:'Week 3 of 11', toolkit:'12 methods', patterns:'3 cycles logged'};
+function go(t){ S.tab=t; save(); render(); document.getElementById('view').scrollTop=0; }
+function render(){
+  document.getElementById('tabbar').innerHTML = TABS.map(([k,n,ic])=>
+    '<button class="tab '+(S.tab===k?'on':'')+'" onclick="go(\''+k+'\')">'+
+    '<svg viewBox="0 0 21 21" fill="none">'+ic+'</svg><span>'+n+'</span></button>').join('');
+  document.getElementById('abPill').textContent = PILLS[S.tab];
+  const v={today:viewToday, goals:viewGoals, toolkit:viewToolkit, patterns:viewPatterns}[S.tab];
+  document.getElementById('view').innerHTML = v();
+}
+
+/* ---------- 17. INIT ---------- */
+if(S.onboarded){ document.getElementById('ob').classList.add('gone'); render(); }
+else { renderOb(); render(); }
+</script>
+</body>
+</html>
